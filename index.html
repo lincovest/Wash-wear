@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Wash & Wear • Laundry & Dry Cleaning</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f0f9ff;   /* light blue background */
+      color: #022b40;              /* deep navy for text */
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* badges - light blue variant */
+    .badge {
+      background: rgba(2, 126, 176, 0.12);  /* transparent medium blue */
+      color: #0277b3;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(4px);
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #015c8c;               /* rich blue */
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    h2 span {
+      background: linear-gradient(to right, #015c8c, #4aa3d1);
+      background-repeat: repeat-x;
+      background-position: bottom;
+      background-size: 30% 4px;
+      padding-bottom: 8px;
+    }
+
+    /* --- HERO (short & blue overlay) --- */
+    .hero {
+      background: linear-gradient(100deg, rgba(1, 62, 100, 0.75), rgba(0, 105, 148, 0.65)), 
+                  url('https://goldenflame.top/wp-content/uploads/2026/02/images-30.jpeg?auto=compress&cs=tinysrgb&w=1260&h=500&dpr=2') center/cover no-repeat;
+      min-height: 42vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      padding: 28px 0;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 30, 50, 0.5);
+    }
+
+    .hero .subhead {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      opacity: 0.95;
+      max-width: 600px;
+    }
+
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      margin-top: 18px;
+    }
+
+    .hero-features span {
+      font-size: 1rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 16px 4px 8px;
+      border-radius: 40px;
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .hero-features i {
+      margin-right: 8px;
+      color: #b3e5ff;      /* light blue icon */
+    }
+
+    /* Services cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin: 40px 0 20px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px 22px 30px;
+      box-shadow: 0 10px 28px -8px rgba(1, 80, 120, 0.12);
+      transition: transform 0.15s;
+      border: 1px solid rgba(0, 160, 209, 0.2);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 190px;
+      border-radius: 24px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      background: #c2e3ff;   /* light blue placeholder */
+    }
+
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #016e9e;         /* medium blue */
+    }
+
+    .service-list {
+      list-style: none;
+    }
+
+    .service-list li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+    }
+
+    .service-list i {
+      color: #0085c7;         /* vibrant blue */
+      width: 24px;
+    }
+
+    /* price list - light blue section */
+    .price-section {
+      background: #dcf0fa;    /* very light blue */
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px 20px;
+      background: white;
+      padding: 32px 28px;
+      border-radius: 40px;
+      box-shadow: 0 10px 30px rgba(1, 85, 128, 0.08);
+      margin-top: 30px;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed #aad0f0;
+      padding: 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .price-item strong {
+      color: #016e9e;         /* deep blue */
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* before/after */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    @media (min-width: 700px) {
+      .ba-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ba-card {
+      background: white;
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 12px 24px -12px rgba(0, 72, 115, 0.2);
+      border: 1px solid #c2e2ff;
+    }
+
+    .ba-img {
+      height: 220px;
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .ba-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ba-label {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .ba-label .before-tag { color: #b95050; }  /* keeping subtle red contrast */
+    .ba-label .after-tag { color: #0177a7; }    /* blue for after */
+
+    /* location card - blue gradient */
+    .visit-card {
+      background: #01476b;  /* deep blue */
+      color: white;
+      border-radius: 36px;
+      padding: 40px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(145deg, #025991, #01416b);
+      box-shadow: 0 15px 30px rgba(0, 70, 130, 0.4);
+    }
+
+    .visit-details h3 {
+      font-size: 2rem;
+      font-weight: 650;
+      margin-bottom: 22px;
+      color: white;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0;
+      font-size: 1.15rem;
+      word-break: break-word;
+    }
+
+    .contact-line i {
+      width: 30px;
+      color: #b3e5ff;      /* light blue */
+    }
+
+    .btn-map {
+      background: white;
+      border: none;
+      color: #015886;       /* deep blue text */
+      padding: 16px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0, 30, 70, 0.3);
+      width: fit-content;
+      border: 2px solid #a2d6ff;
+    }
+
+    .btn-map:hover {
+      background: #e4f2ff;
+      transform: scale(1.02);
+    }
+
+    footer {
+      background: white;
+      padding: 24px;
+      text-align: center;
+      color: #015c8c;
+      border-top: 3px solid #b3dfff;
+      font-size: 1.05rem;
+    }
+
+    /* extra mobile fine-tuning */
+    @media (max-width: 480px) {
+      .hero {
+        min-height: 38vh;
+        background-position: 70% center;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero .subhead {
+        font-size: 1rem;
+      }
+
+      h2 {
+        font-size: 1.9rem;
+      }
+
+      .price-grid {
+        padding: 20px 16px;
+        grid-template-columns: 1fr;
+      }
+
+      .visit-card {
+        padding: 30px 18px;
+      }
+
+      .contact-line {
+        font-size: 1rem;
+      }
+    }
+
+    /* extra blue touches */
+    .badge i, .fa-certificate {
+      color: #0284c7;
+    }
+
+    .sub-note {
+      color: #02618b;
+    }
+
+    .service-card:hover {
+      border-color: #48b0f0;
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO - blue & light blue theme -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Your Laundry,<br>Our Responsibility</h1>
+      <p class="subhead">Wash & Wear Laundry and Dry Cleaning — professional washing, drying, ironing, and dry cleaning with attention to detail.</p>
+      <div class="hero-features">
+        <span><i class="fas fa-check-circle"></i> Neat & professional</span>
+        <span><i class="fas fa-clock"></i> Same-day service</span>
+        <span><i class="fas fa-feather-alt"></i> Delicate care</span>
+        <span><i class="fas fa-tag"></i> Affordable</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES (3 images) - SPORTS SHOES REMOVED -->
+  <section class="container">
+    <div class="badge"><i class="fas fa-star"></i> our services</div>
+    <h2><span>We handle everything</span></h2>
+    <div class="services-grid">
+      <!-- card 1: washing machines -->
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://goldenflame.top/wp-content/uploads/2026/02/laundry-facilities.jpg?auto=compress&cs=tinysrgb&w=600" alt="modern washing machines" loading="lazy">
+        </div>
+        <h3>Wash & care</h3>
+        <ul class="service-list">
+          <li><i class="fas fa-tshirt"></i> Everyday wear</li>
+          <li><i class="fas fa-user-tie"></i> Corporate wear</li>
+          <li><i class="fas fa-fabric"></i> African gowns</li>
+          <li><i class="fas fa-bed"></i> Bedding & curtains</li>
+        </ul>
+      </div>
+      <!-- card 2: ironing - removed sports shoes -->
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://goldenflame.top/wp-content/uploads/2026/02/images-28.jpeg?auto=compress&cs=tinysrgb&w=600" alt="professional ironing" loading="lazy">
+        </div>
+        <h3>Perfect ironing</h3>
+        <ul class="service-list">
+          <li><i class="fas fa-vest"></i> Suits & jackets</li>
+          <li><i class="fas fa-tshirt"></i> Crisp finishing</li>
+          <li><i class="fas fa-wind"></i> Delicate steam</li>
+          <li><i class="fas fa-user-tie"></i> Formal wear</li> <!-- replaced sports shoes -->
+        </ul>
+      </div>
+      <!-- card 3: folded clothes -->
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://goldenflame.top/wp-content/uploads/2026/02/shutterstock_231456493-1024x680-1.webp?auto=compress&cs=tinysrgb&w=600" alt="neatly folded laundry" loading="lazy">
+        </div>
+        <h3>Folded & fresh</h3>
+        <ul class="service-list">
+          <li><i class="fas fa-hand-sparkles"></i> Stain removal</li>
+          <li><i class="fas fa-box-open"></i> Quality detergents</li>
+          <li><i class="fas fa-star"></i> Delicate fabrics</li>
+          <li><i class="fas fa-recycle"></i> Eco-friendly</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:1.15rem; background:#d3ebff; padding:18px 24px; border-radius:60px; margin-top:10px; color:#014369;">
+      <i class="fas fa-certificate" style="color:#0284c7;"></i> High‑quality detergents & proper stain removal techniques.
+    </p>
+  </section>
+
+  <!-- PRICE LIST - SPORTS SHOES LINE REMOVED -->
+  <section class="price-section">
+    <div class="container">
+      <div class="badge"><i class="fas fa-tag"></i> fair prices</div>
+      <h2><span>Our Price List</span></h2>
+      <div class="price-grid">
+        <div class="price-item"><span>Clothes (per dozen)</span> <strong>150</strong></div>
+        <div class="price-item"><span>Jeans</span> <strong>150</strong></div>
+        <div class="price-item"><span>Jacket</span> <strong>250</strong></div>
+        <div class="price-item"><span>Shirts • Long Sleeve</span> <strong>100</strong></div>
+        <div class="price-item"><span>Shirts • Short Sleeve</span> <strong>75</strong></div>
+        <div class="price-item"><span>African Gowns</span> <strong>250</strong></div>
+        <div class="price-item"><span>Duvet</span> <strong>200</strong></div>
+        <div class="price-item"><span>Towels</span> <strong>75</strong></div>
+        <div class="price-item"><span>Trousers</span> <strong>100</strong></div>
+        <div class="price-item"><span>Suits</span> <strong>350</strong></div>
+        <div class="price-item"><span>Bedsheets</span> <strong>75</strong></div>
+        <div class="price-item"><span>Curtains (12 pcs)</span> <strong>300</strong></div>
+<div class="price-item"><span>Sport shoes</span> <strong>250</strong></div>
+      </div>
+      <p class="sub-note" style="margin-top:20px;"><i class="fas fa-info-circle"></i> local currency (GMD) · discounts for regulars</p>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER section (2 images) -->
+  <section class="container">
+    <div class="badge"><i class="fas fa-magic"></i> real results</div>
+    <h2><span>We bring clothes back to life</span></h2>
+    <div class="ba-grid">
+      <!-- before -->
+      <div class="ba-card">
+        <div class="ba-img">
+          <img src="https://goldenflame.top/wp-content/uploads/2026/02/istockphoto-1206937962-612x612-1.jpg?auto=compress&cs=tinysrgb&w=600" alt="stained wrinkled garment before">
+        </div>
+        <div class="ba-label"><span class="before-tag"><i class="fas fa-times-circle"></i> Before</span> <span>Stained & wrinkled</span></div>
+      </div>
+      <!-- after -->
+      <div class="ba-card">
+        <div class="ba-img">
+          <img src="https://goldenflame.top/wp-content/uploads/2026/02/images-28.jpeg?auto=compress&cs=tinysrgb&w=600" alt="clean ironed fresh clothes after">
+        </div>
+        <div class="ba-label"><span class="after-tag"><i class="fas fa-check-circle"></i> After</span> <span>Fresh & ironed</span></div>
+      </div>
+    </div>
+    <p style="text-align:center; background: #c3e4ff; padding: 20px; border-radius: 60px; font-size:1.2rem; color:#014a70;">
+      <i class="fas fa-sparkles" style="color:#027eb3;"></i> From tough stains to wrinkled fabrics — we restore them.
+    </p>
+  </section>
+
+  <!-- LOCATION + CONTACT (blue card) -->
+  <section class="container" style="padding-top:20px;">
+    <div class="visit-card">
+      <div class="visit-details">
+        <h3><i class="fas fa-map-pin" style="color:#b3e5ff;"></i> Visit Us Today</h3>
+        <div class="contact-line"><i class="fas fa-location-dot"></i> Opposite Aziz Mall, OIC Highway (C7WM + QQW)</div>
+        <div class="contact-line"><i class="fas fa-phone-alt"></i> Call / WhatsApp: <strong>+220 7984840</strong>  |  <strong>+220 2118800</strong></div>
+        <div class="contact-line"><i class="fas fa-envelope"></i> washwear26@gmail.com</div>
+        <div style="margin-top:20px;"><i class="fas fa-star" style="color: #ffd966;"></i> Clean Clothes, Fresh Confidence.</div>
+      </div>
+      <div>
+        <button class="btn-map" id="directionBtn"><i class="fas fa-map"></i> Get directions</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (light blue accents) -->
+  <footer>
+    <p>✨ Wash & Wear Laundry & Dry Cleaning – Clean Clothes, Fresh Confidence. ✨</p>
+    <p style="margin-top:12px; font-size:0.95rem; opacity:0.8;">© 2026 Wash & Wear. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // update year
+      const yearSpan = document.querySelector('footer p:last-child');
+      if (yearSpan) {
+        const currentYear = new Date().getFullYear();
+        yearSpan.innerHTML = `© ${currentYear} Wash & Wear. All rights reserved.`;
+      }
+
+      // Map button
+      window.showMapMessage = function() {
+        alert("📍 Opposite Aziz Mall, OIC Highway (C7WM + QQW). You can copy this address to Google Maps.");
+      };
+      document.getElementById('directionBtn')?.addEventListener('click', showMapMessage);
+
+      // optional touch feedback
+      const buttons = document.querySelectorAll('.btn-map, .service-card');
+      buttons.forEach(btn => {
+        btn.addEventListener('touchstart', function() {
+          this.style.opacity = '0.8';
+        }, {passive: true});
+        btn.addEventListener('touchend', function() {
+          this.style.opacity = '1';
+        });
+      });
+    });
+  </script>
+
+  <style>
+    img { 
+      border-radius: inherit; 
+      pointer-events: none;
+    }
+    .service-card, .ba-card, .btn-map {
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-map {
+      user-select: none;
+    }
+    /* additional light blue details */
+    .service-card i, .ba-card i {
+      filter: drop-shadow(0 2px 2px rgba(0,150,255,0.2));
+    }
+  </style>
+</body>
+</html>
